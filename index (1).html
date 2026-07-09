@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dominion Pearls Academy · Fee Schedule</title>
+  <!-- Google Font & Font Awesome for clean icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2efe9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+
+    .fee-card {
+      max-width: 1200px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 40px 40px 32px 32px;
+      box-shadow: 0 25px 60px -12px rgba(0, 20, 30, 0.25);
+      overflow: hidden;
+      padding: 2.5rem 2.8rem 3rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(201, 180, 150, 0.15);
+    }
+
+    /* ----- HEADER : premium academy branding ----- */
+    .academy-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+      border-bottom: 2px solid #eae3d8;
+      padding-bottom: 1.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      font-size: 2.4rem;
+      color: #9b7b5e;
+      background: #f4efe8;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #2d2a24;
+      line-height: 1.1;
+    }
+    .brand-name span {
+      color: #b48b6a;
+      font-weight: 300;
+      margin-left: 4px;
+    }
+
+    .brand-tagline {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #7f6e5a;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .year-badge {
+      background: #2d2a24;
+      color: #f7f3ed;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(45, 42, 36, 0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .year-badge i {
+      margin-right: 8px;
+      color: #d4bc9f;
+    }
+
+    /* ----- main title ----- */
+    .main-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .main-title h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1f1c17;
+      display: inline-block;
+      background: linear-gradient(135deg, #1f1c17 0%, #4e3f30 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .main-title .subhead {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #7f6e5a;
+      letter-spacing: 0.3px;
+      margin-top: 0.2rem;
+      border-top: 1px dashed #dcd2c4;
+      display: inline-block;
+      padding-top: 0.3rem;
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    /* ----- table wrapper / scroll ----- */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.8rem 0 1.2rem;
+      border-radius: 24px;
+      border: 1px solid #e8dfd4;
+      background: #fcfaf8;
+      box-shadow: 0 8px 20px -8px rgba(0,0,0,0.04);
+    }
+
+    /* ----- premium table design ----- */
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 780px;
+      white-space: nowrap;
+    }
+
+    .fee-table th {
+      background: #f1ebe3;
+      color: #2d2a24;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 1rem 0.8rem;
+      border-bottom: 2px solid #d6cbbc;
+      text-align: center;
+    }
+    .fee-table th:first-child {
+      text-align: left;
+      padding-left: 1.5rem;
+    }
+
+    .fee-table td {
+      padding: 0.9rem 0.8rem;
+      border-bottom: 1px solid #e9dfd3;
+      color: #2f2b25;
+      font-weight: 450;
+      text-align: center;
+      background-color: #ffffff;
+      transition: background 0.2s;
+    }
+    .fee-table td:first-child {
+      text-align: left;
+      padding-left: 1.5rem;
+      font-weight: 600;
+      color: #3b3329;
+      background-color: #fdfbf9;
+      border-right: 1px solid #ece1d5;
+    }
+
+    .fee-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* section headers (class name) */
+    .class-header td {
+      background: #f6f1ea;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      color: #4d3f2f;
+      padding: 0.7rem 1.5rem;
+      border-top: 2px solid #d6cbbc;
+      border-bottom: 2px solid #d6cbbc;
+      text-align: left;
+    }
+    .class-header td i {
+      margin-right: 10px;
+      color: #b48b6a;
+      font-size: 1rem;
+    }
+    .class-header:first-of-type td {
+      border-top: none;
+    }
+
+    /* total row accent */
+    .total-row td {
+      background: #f7f2eb;
+      font-weight: 700;
+      color: #2d2a24;
+      border-top: 2px solid #cbb9a6;
+      border-bottom: 2px solid #cbb9a6;
+    }
+    .total-row td:first-child {
+      background: #f7f2eb;
+    }
+
+    .fee-table .currency-symbol {
+      font-weight: 300;
+      color: #7f6e5a;
+      margin-right: 2px;
+    }
+
+    .empty-cell {
+      color: #b7a690;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* icon for "---" */
+    .dash-icon {
+      color: #c5b4a0;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* footer note */
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #e3d8cc;
+      font-size: 0.78rem;
+      color: #6d5f4e;
+    }
+    .footer-note i {
+      color: #b48b6a;
+      margin-right: 6px;
+    }
+    .footer-note .payment-badge {
+      background: #ede7df;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #3f352b;
+      letter-spacing: 0.3px;
+    }
+    .footer-note .payment-badge i {
+      margin-right: 8px;
+      color: #9b7b5e;
+    }
+
+    /* fine tuning */
+    .fee-table .col-highlight {
+      background: rgba(180, 139, 106, 0.03);
+    }
+
+    @media (max-width: 640px) {
+      .fee-card {
+        padding: 1.5rem 1rem;
+      }
+      .brand-name {
+        font-size: 1.6rem;
+      }
+      .main-title h2 {
+        font-size: 2rem;
+      }
+      .year-badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 1rem;
+        margin-top: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="fee-card">
+
+  <!-- header : academy + year -->
+  <div class="academy-header">
+    <div class="brand-group">
+      <div class="brand-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">DOMINION PEARLS <span>ACADEMY</span></div>
+        <div class="brand-tagline"><i class="fas fa-map-pin" style="margin-right: 4px;"></i> No 15 California Street · Alawo Estate · Ibadan</div>
+      </div>
+    </div>
+    <div class="year-badge">
+      <i class="fas fa-calendar-alt"></i> 2026 / 2027
+    </div>
+  </div>
+
+  <!-- main title -->
+  <div class="main-title">
+    <h2>SCHOOL FEES SCHEDULE</h2>
+    <div class="subhead"><i class="fas fa-chevron-right" style="margin-right: 6px;"></i> premium private education <i class="fas fa-chevron-left" style="margin-left: 6px;"></i></div>
+  </div>
+
+  <!-- table -->
+  <div class="table-wrapper">
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>Level / Description</th>
+          <th>First Term</th>
+          <th>Second Term</th>
+          <th>Third Term</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- CRECHE (single row) -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-baby"></i> Crèche</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>15,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+
+        <!-- PRE-SCHOOL -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-child"></i> Pre-School</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>35,000</td>
+          <td><span class="currency-symbol">₦</span>35,000</td>
+          <td><span class="currency-symbol">₦</span>35,000</td>
+        </tr>
+        <tr>
+          <td>Stationery / Worksheet</td>
+          <td><span class="currency-symbol">₦</span>12,600</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Worksheet</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+        </tr>
+        <tr>
+          <td>Textbooks</td>
+          <td><span class="currency-symbol">₦</span>13,800</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Complete Set of Uniform</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><i class="fas fa-calculator" style="margin-right: 8px; color: #7f6e5a;"></i> Total</td>
+          <td><span class="currency-symbol">₦</span>101,400</td>
+          <td><span class="currency-symbol">₦</span>38,000</td>
+          <td><span class="currency-symbol">₦</span>38,000</td>
+        </tr>
+
+        <!-- RECEPTION -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-chalkboard-teacher"></i> Reception</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+        </tr>
+        <tr>
+          <td>Stationery</td>
+          <td><span class="currency-symbol">₦</span>14,500</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Worksheet</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+        </tr>
+        <tr>
+          <td>Textbooks</td>
+          <td><span class="currency-symbol">₦</span>18,200</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Complete Set of Uniform</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><i class="fas fa-calculator" style="margin-right: 8px; color: #7f6e5a;"></i> Total</td>
+          <td><span class="currency-symbol">₦</span>109,700</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+        </tr>
+
+        <!-- NURSERY ONE -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-puzzle-piece"></i> Nursery One</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+        </tr>
+        <tr>
+          <td>Stationery</td>
+          <td><span class="currency-symbol">₦</span>15,400</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Worksheet</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+        </tr>
+        <tr>
+          <td>Textbooks</td>
+          <td><span class="currency-symbol">₦</span>18,950</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Complete Set of Uniform</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><i class="fas fa-calculator" style="margin-right: 8px; color: #7f6e5a;"></i> Total</td>
+          <td><span class="currency-symbol">₦</span>114,350</td>
+          <td><span class="currency-symbol">₦</span>43,000</td>
+          <td><span class="currency-symbol">₦</span>43,000</td>
+        </tr>
+
+        <!-- NURSERY TWO -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-cubes"></i> Nursery Two</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+          <td><span class="currency-symbol">₦</span>40,000</td>
+        </tr>
+        <tr>
+          <td>Stationery</td>
+          <td><span class="currency-symbol">₦</span>16,800</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Worksheet</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+          <td><span class="currency-symbol">₦</span>3,000</td>
+        </tr>
+        <tr>
+          <td>Textbooks</td>
+          <td><span class="currency-symbol">₦</span>20,100</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Complete Set of Uniform</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><i class="fas fa-calculator" style="margin-right: 8px; color: #7f6e5a;"></i> Total</td>
+          <td><span class="currency-symbol">₦</span>116,900</td>
+          <td><span class="currency-symbol">₦</span>43,000</td>
+          <td><span class="currency-symbol">₦</span>43,000</td>
+        </tr>
+
+        <!-- GRADE 1-5 -->
+        <tr class="class-header">
+          <td colspan="4"><i class="fas fa-book-open"></i> Grade 1 – 5</td>
+        </tr>
+        <tr>
+          <td>Tuition</td>
+          <td><span class="currency-symbol">₦</span>44,000</td>
+          <td><span class="currency-symbol">₦</span>44,000</td>
+          <td><span class="currency-symbol">₦</span>44,000</td>
+        </tr>
+        <tr>
+          <td>Stationery</td>
+          <td><span class="currency-symbol">₦</span>16,800</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Worksheet</td>
+          <td><span class="currency-symbol">₦</span>4,000</td>
+          <td><span class="currency-symbol">₦</span>4,000</td>
+          <td><span class="currency-symbol">₦</span>4,000</td>
+        </tr>
+        <tr>
+          <td>Textbooks</td>
+          <td><span class="currency-symbol">₦</span>20,100</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr>
+          <td>Complete Set of Uniform</td>
+          <td><span class="currency-symbol">₦</span>37,000</td>
+          <td><span class="dash-icon">—</span></td>
+          <td><span class="dash-icon">—</span></td>
+        </tr>
+        <tr class="total-row">
+          <td><i class="fas fa-calculator" style="margin-right: 8px; color: #7f6e5a;"></i> Total</td>
+          <td><span class="currency-symbol">₦</span>121,900</td>
+          <td><span class="currency-symbol">₦</span>48,000</td>
+          <td><span class="currency-symbol">₦</span>48,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- footer: payment & note -->
+  <div class="footer-note">
+    <div>
+      <i class="fas fa-credit-card"></i> Flexible payment plans available · contact bursary
+    </div>
+    <div class="payment-badge">
+      <i class="fas fa-check-circle"></i> 2026/2027 · inclusive of all levies
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
